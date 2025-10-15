@@ -11,12 +11,24 @@ the final price after applying the discount, or if no discount was
 applied, print the original price.
 
 """
-price = int(input("Enter price: "))
-discount_percent = int(input("Enter discount_percent: "))
 
 def calculate_discount(price, discount_percent): # type: ignore
+
   if (discount_percent) >= 20:
-    discount_price = price * (discount_percent / 100)
-    price = price - discount_price
-  return f'original price is: {price}'
-print(calculate_discount(price, discount_percent))
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return f'Final price is: {final_price}'
+  else:
+    return price
+
+## Prompt User
+price = float(input("Enter price: "))
+discount_percent = float(input("Enter discount_percent: "))
+
+## Calculate and display result
+final_price = calculate_discount(price, discount_percent)
+
+if discount_percent >= 20:
+  print(f"Discount applied! Final price is: {final_price}")
+else:
+  print(f"No dicount applied. Price remains: {final_price}")
